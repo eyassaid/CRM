@@ -15,6 +15,7 @@ export default defineConfig({
         strictPort: true,
         // The browser calls /api on the Vite server, which forwards it to Laravel.
         // Same origin for the browser, so no CORS setup is needed in development.
+	allowedHosts: ['eyasdev.com', 'www.eyasdev.com'],
         proxy: {
             '/api': {
                 target: process.env.API_PROXY_TARGET ?? 'http://localhost:8000',

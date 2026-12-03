@@ -43,7 +43,7 @@ services:
       target: nginx
     restart: unless-stopped
     ports:
-      - "${APP_PORT:-8000}:80"
+      - "127.0.0.1:8081:80"
     volumes:
       - ./backend:/var/www:ro
     networks:
@@ -55,7 +55,7 @@ services:
     image: mysql:8.4
     restart: unless-stopped
     ports:
-      - "${FORWARD_DB_PORT:-3306}:3306"
+      - "127.0.0.1:3306:3306"
     environment:
       MYSQL_DATABASE: ${DB_DATABASE:-laravel}
       MYSQL_USER: ${DB_USERNAME:-laravel}
@@ -75,7 +75,7 @@ services:
     image: phpmyadmin/phpmyadmin
     restart: unless-stopped
     ports:
-      - "${PMA_PORT:-8080}:80"
+      - "127.0.0.1:8080:80"
     environment:
       PMA_HOST: db
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootsecret}
@@ -119,7 +119,7 @@ services:
       # Vite forwards /api requests to the backend over the Compose network.
       API_PROXY_TARGET: http://nginx
     ports:
-      - "${VITE_PORT:-5173}:5173"
+      - "127.0.0.1:5173:5173"
     volumes:
       - ./frontend:/app
       - frontend-node-modules:/app/node_modules
